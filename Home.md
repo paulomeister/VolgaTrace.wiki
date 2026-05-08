@@ -26,30 +26,17 @@ Implement a complete real-time streaming pipeline that:
 - Python
 - Kafka UI
 
-## Main Requirements Covered
+## Main Pipeline Flow
 
-| Requirement | Description | Status |
-|---|---|---|
-| R2.1 | Kafka with at least 3 topics and 24h retention | Implemented |
-| R2.2 | Two Python producers with at least 100 events/sec combined | Implemented |
-| R2.3 | Flink tumbling window aggregation job | Implemented |
-| R2.4 | Flink real-time anomaly detection job | Implemented / In progress |
-| R2.5 | Persist results in Elasticsearch | In progress |
-| R2.6 | Kibana dashboard with 5 visualizations | In progress |
-| R2.7 | Latency and throughput report | In progress |
-| R2.8 | DLQ and error handling | In progress |
-
-## Wiki Navigation
-
-- [Project Overview](Project-Overview)
-- [System Architecture](System-Architecture)
-- [Message Contract](Message-Contract)
-- [Local Execution Guide](Local-Execution-Guide)
-- [Kafka Module](Kafka-Module)
-- [Producers](Producers)
-- [Flink Aggregation Job](Flink-Aggregation-Job)
-- [Flink Anomaly Detection Jobs](Flink-Anomaly-Detection-Jobs)
-- [Elasticsearch and Kibana](Elasticsearch-and-Kibana)
-- [Test Cases](Test-Cases)
-- [Troubleshooting](Troubleshooting)
-- [Team Responsibilities](Team-Responsibilities)
+```text
+Python Producers
+      ↓
+Apache Kafka
+      ↓
+Apache Flink Jobs
+      ↓
+Kafka Output Topics
+      ↓
+Elasticsearch
+      ↓
+Kibana Dashboards
